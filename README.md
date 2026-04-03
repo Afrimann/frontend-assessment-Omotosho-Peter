@@ -52,23 +52,6 @@
 - Added tests using Vitest + React Testing Library in `tests/` (see `tests/MovieCard.test.tsx` and `tests/lib.test.ts`).
 - You can run `npm test -- <test-file>` to run a single test file.
 
-## B-1 Cloudflare Workers Edge Caching (OpenNext)
-
-- OpenNext adapter setup uses `open-next.config.ts` and `wrangler.jsonc`.
-- The listing page (`/`) is cached at the edge with the Workers Cache API (`caches.default`) in `custom-worker.ts`, which also adds `x-cache-status: HIT|MISS` for easy verification.
-- Static assets are cached via `public/_headers` (immutable `_next/static` caching).
-- Update `wrangler.jsonc` to match your R2 bucket name (binding `NEXT_INC_CACHE_R2_BUCKET`) or comment it out if you do not enable the Incremental Cache.
-
-### Next.js fetch cache semantics mapping (Next.js -> OpenNext on Workers)
-
-- Next.js `fetch` can opt into the Data Cache via `cache: "force-cache"` and use `next.revalidate` for time-based revalidation.
-- The OpenNext Cloudflare adapter implements Next.js caching using an Incremental Cache plus revalidation plumbing (queue + tag cache) on the Workers runtime (R2/KV backed).
-- In this app, TMDB fetches in `lib/tmdb.ts` use `cache: "force-cache"`; under OpenNext, those responses are stored in the Incremental Cache. If you switch to `next: { revalidate: 3600 }`, OpenNext will revalidate on that interval using the Workers cache backend.
-
-### Verify edge caching
-
-- `curl -I "https://<your-domain>/?page=1"` should show `x-cache-status: MISS` on the first request and `HIT` on subsequent requests.
-
 ## B-2 React 18 Streaming with Suspense
 
 - The movie list fetch is performed in a server component (`components/MovieResults.tsx`) wrapped in a `<Suspense>` boundary with `components/MovieResultsFallback.tsx` as a meaningful skeleton fallback.
