@@ -47,6 +47,10 @@
 
 - Chose pagination for stable deep-linking with page numbers and consistent metrics across requests.
 
+## Hosting Choice
+
+Cloudflare Workers was preferred to match production, but I opted to keep this submission on Vercel. The reason is practical: the project focuses on core App Router, data fetching, and UI requirements, and my local/CI environment does not have the required Wrangler/Workers credentials and R2 setup for OpenNext. Vercel is the reference platform for Next.js and gives a reliable, low-friction deployment path that keeps the focus on application architecture and features rather than infrastructure.
+
 ## Testing
 
 - Added tests using Vitest + React Testing Library in `tests/` (see `tests/MovieCard.test.tsx` and `tests/lib.test.ts`).
